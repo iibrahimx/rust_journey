@@ -3,26 +3,19 @@ use animal::SECOND;
 use animal::THIRD;
 
 // use animal::sound::{dog, cat, fox};
-use animal::sound;
+use animal::sound::tame::{dog, cat};
+use animal::sound::wild::fox;
 
 fn main() {
     print!("Listening to animal {}: ", FIRST);
-    sound::dog();
+    dog();
 
     print!("Listening to animal {}: ", SECOND);
-    sound::cat();
+    cat();
 
     print!("Listening to animal {}: ", THIRD);
-    sound::fox();
+    fox();
 }
-
-// Challenge 1
-//
-// - Move the `dog` and `cat` functions into a submodule `animal::sound::tame`
-// - Move the `fox` function into a submodule `animal::sound::wild`
-//
-// Hint: You will need to create a subdirectory for the top-level `sound` modules' submodules to
-// be placed in.
 
 // Challenge 2
 //
