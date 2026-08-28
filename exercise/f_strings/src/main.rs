@@ -11,36 +11,32 @@
 // The variable my_name is a borrowed string slice, initialized by the string literal "Nathan".
 
 fn main() {
-    // 1. Using unicode escape codes, use println to print out a sparkles emoji (codepoint 2728).
+    // 1. 
 
-    // println!( ... );
+    println!( "\u{2728}" );
 
-    // 2. Uncomment the commented line below and set the value of `favorite` to the emoji "🍓"
-    // (codepoint 1f353).
-    //
-    // - You can type (or copy-and-paste) in the strawberry emoji, or use unicode escape codes.
-    // - Use .to_string() to convert the string literal into a String.
+    // 2. 
 
     let mut favorite = String::new();
-    // favorite = ...
+    favorite = "\u{1f353}".to_string();
     if favorite != "" {
         println!("Everyone's favorite fruit is: {favorite}");
     }
 
-    // 3. Uncomment the code below. Using newline escape codes, complete the string literal so it
-    // prints out:
-    //
-    // Now is
-    // the time
-    // for all
-    // great men
+    // 3.
 
-    // let saying = "Now ...
-    // println!("{saying}");
+    let saying = "\
+        Now\n\
+        the time\n\
+        for all\n\
+        great men";
+    println!("{saying}");
 
     // Challenge: Change the string literal in #3 so that it:
     //
     // - Is a multiline string (uses real newlines instead of newline escape codes)
     // - Is indented properly with the code
     // - Still outputs the exact same text, without any leading spaces
+    let saying = "Now \nthe time \nfor all \ngreat men";
+    println!("{saying}");
 }
