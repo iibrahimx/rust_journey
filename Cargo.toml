@@ -1,0 +1,18 @@
+[workspace]
+members = [
+    "examples/hello",
+    "exercise/a_variables/variables",
+    "exercise/b_functions",
+    "exercise/c_modules",
+    "exercise/d_simple_types",
+    "exercise/e_control_flow",
+    "exercise/f_strings",
+    "exercise/g_ownership_references",
+    "exercise/h_structs",
+    "exercise/i_traits",
+    "exercise/j_collections",
+    "exercise/k_enums",
+    "exercise/z_final_project"
+]
+
+resolver = "3"

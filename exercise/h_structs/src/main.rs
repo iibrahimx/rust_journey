@@ -1,106 +1,29 @@
 // Silence some warnings so they don't distract from the exercise.
 #![allow(dead_code, unused_mut)]
 
-// 1. Create a struct named `Polygon` with the fields and their types listed below. Then build the
-// program with `cargo build` to ensure you don't have any syntax errors.
-//
-// - name - String
-// - sides - u32
-// - visible - bool
-
-struct Polygon {
-    name: String,
-    sides: u32,
-    visible: bool,
-}
-
-// 2. Create an implementation block for the `Polygon` struct.
-//
-// In the implementation block define an associated function named `new` that:
-// - accepts an argument `name` of type `String`
-// - returns a `Polygon` (you may use `Self` as an alias for `Polygon` inside of the `impl` block)
-//   - with `name` set to the value from the `name` argument.
-//   - with `sides` set to `3`
-//   - with `visible` set to `true`
-//
-// NOTE: Associated functions do NOT take a form a `self` as their first argument (that would turn
-// the function into a method)
-//
-// Then build the program with `cargo build` to ensure you don't have any syntax errors.
-
-impl Polygon {
-    fn new(name: String) -> Self {
-        Self {
-            name: name,
-            sides: 3,
-            visible: true,
-        }
-    }
-
-    fn shape(&self) -> String {
-        if self.sides == 3 {
-            "triangle".to_string()
-        } else if self.sides == 4 {
-            "square".to_string()
-        } else if self.sides == 5 {
-            "pentagon".to_string()
-        } else {
-            "polygon".to_string()
-        }
-    }
-
-    fn increment_sides(&mut self) {
-        self.sides += 1;
-    }
-}
+use h_structs::Polygon;
 
 fn main() {
     // 3. Create a new, mutable polygon variable by calling the Polygon's `new` associated function.
-    //
-    // - Use the scope operator `::` to access an associated function of a struct.
-    // - Use the name "George". Remember to convert the string literal to a String!
-    //
-    // Then uncomment and run the code below to see a message about the polygon.
-
     let mut polygon = Polygon::new("George".to_string());
     println!(
         "I see a {}-sided polygon named {}!",
-        polygon.sides, polygon.name
+        polygon.sides(), polygon.name
     );
 
-    // 4. In the `impl Polygon` block above:
-    //
-    // - Add a method named `shape` which
-    //   - takes an immutable reference to self
-    //   - returns a String
-    //   - depending on the value of the `sides` field returns the following strings:
-    //     - "triangle" - for 3 sides
-    //     - "square" - for 4 sides
-    //     - "pentagon" - for 5 sides
-    //     - "polygon" - for any other number of sides
-    //
-    // Then uncomment and run the code below.
-
+    // 4.
     println!(
         "The polygon named {} is a {}",
         polygon.name,
         polygon.shape()
     );
 
-    // 5. In the `impl Polygon` block above:
-    //
-    // - Add a method named `increment_sides` that
-    //   - takes a mutable reference to self
-    //   - returns nothing
-    //   - adds 1 to the `sides` field
-    //
-    // Then uncomment and run the code below.
-
+    // 5.
     for _ in 0..3 {
         polygon.increment_sides();
         println!(
             "The polygon now has {} sides and is the shape of a {}",
-            polygon.sides,
+            polygon.sides(),
             polygon.shape()
         );
     }
